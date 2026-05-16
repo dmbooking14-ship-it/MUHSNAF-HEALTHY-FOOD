@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhsnaf Healthy Food — Nutritious Meals in Kaduna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #3a8c4e; --dark: #0a0f0a; --surface: #131a13; --text: #e8f0e8; --muted: #9ab09a; --accent: #4caf50; --border: rgba(58,140,78,0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(10,15,10,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.2rem; color: var(--green); }
+        .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.78rem; font-weight: 500; padding: 6px 12px; border-radius: 20px; transition: all 0.2s; }
+        .nav-links a:hover { color: var(--green); background: rgba(58,140,78,0.08); }
+        .nav-cta { background: var(--green); color: white !important; font-weight: 600 !important; }
+        .hamburger { display: none; background: none; border: none; color: var(--green); font-size: 1.6rem; cursor: pointer; }
+        @media (max-width: 768px) { .nav-links { display: none; } .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 58px; left: 0; right: 0; background: rgba(10,15,10,0.98); padding: 16px 20px; border-bottom: 1px solid var(--border); } .hamburger { display: block; } }
+        section { padding: 80px 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(160deg, rgba(10,15,10,0.96) 0%, rgba(19,26,19,0.9) 100%); }
+        .hero-badge { display: inline-block; background: rgba(58,140,78,0.12); border: 1px solid rgba(58,140,78,0.25); color: var(--green); padding: 6px 16px; border-radius: 24px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 20px; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: white; line-height: 1.2; margin-bottom: 14px; }
+        .hero h1 span { color: var(--green); }
+        .hero p { font-size: 1rem; color: var(--muted); max-width: 500px; margin: 0 auto 24px; }
+        .hero-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 14px 28px; border-radius: 32px; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; transition: all 0.25s; border: none; font-family: 'Inter', sans-serif; }
+        .btn-primary { background: var(--green); color: white; } .btn-primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(58,140,78,0.3); }
+        .btn-outline { background: transparent; color: var(--green); border: 1.5px solid var(--green); } .btn-outline:hover { background: rgba(58,140,78,0.08); transform: translateY(-2px); }
+        .btn-whatsapp { background: #25d366; color: white; } .btn-whatsapp:hover { background: #1fb855; transform: translateY(-2px); }
+        .section-title { text-align: center; margin-bottom: 44px; }
+        .section-title h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.4rem); color: white; margin-bottom: 6px; }
+        .section-title p { color: var(--muted); font-size: 0.9rem; }
+        #menu { background: var(--surface); }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .menu-category { background: var(--dark); border-radius: 18px; padding: 26px 18px; border: 1px solid var(--border); }
+        .menu-category h3 { font-family: 'Playfair Display', serif; color: var(--green); font-size: 1.2rem; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+        .menu-item { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 0.85rem; }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item-name { color: var(--text); }
+        .menu-item-price { color: var(--green); font-weight: 600; white-space: nowrap; }
+        #why-healthy { background: var(--dark); }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+        .benefit-card { background: var(--surface); border-radius: 16px; padding: 24px 16px; border: 1px solid var(--border); text-align: center; }
+        .benefit-card .icon { font-size: 2rem; margin-bottom: 8px; }
+        .benefit-card h4 { color: var(--green); margin-bottom: 4px; font-size: 0.95rem; }
+        .benefit-card p { color: var(--muted); font-size: 0.8rem; }
+        #contact { background: var(--dark); }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .contact-card { background: var(--surface); border-radius: 18px; padding: 24px; border: 1px solid var(--border); text-align: center; }
+        .contact-card .icon { font-size: 2rem; margin-bottom: 8px; }
+        .contact-card h4 { color: var(--green); margin-bottom: 4px; font-size: 0.95rem; }
+        .contact-card p { color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
+        .contact-card a { color: var(--green); text-decoration: none; font-weight: 600; }
+        footer { text-align: center; padding: 28px 20px; color: var(--muted); font-size: 0.78rem; border-top: 1px solid var(--border); }
+        footer span { color: var(--green); }
+        @media (max-width: 600px) { section { padding: 56px 14px; } .hero h1 { font-size: 1.7rem; } .btn { padding: 12px 20px; font-size: 0.82rem; } }
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-logo">Muhsnaf Healthy Food</div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#menu">Menu</a><a href="#why-healthy">Why Healthy</a><a href="#contact">Contact</a>
+        <a href="#contact" class="nav-cta">Order Now</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge">🥗 Kaduna's Health Food Destination</div>
+        <h1>Eat <span>Clean.</span> Feel <span>Great.</span></h1>
+        <p>Nutritious, freshly prepared meals made from locally sourced ingredients. For professionals, families, and students who value their health.</p>
+        <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary">View Our Menu</a>
+            <a href="https://wa.me/2349060606174?text=Hello%20Muhsnaf!%20I'd%20like%20to%20place%20an%20order." target="_blank" class="btn btn-whatsapp">📱 Order via WhatsApp</a>
+        </div>
+    </div>
+</section>
+
+<section id="menu">
+    <div class="container">
+        <div class="section-title"><h2>Our Menu</h2><p>Balanced, delicious meals for a healthier lifestyle</p></div>
+        <div class="menu-grid">
+            <div class="menu-category"><h3>🍗 Protein-Rich Dishes</h3>
+                <div class="menu-item"><span class="menu-item-name">Grilled Chicken Breast</span><span class="menu-item-price">₦2,500</span></div>
+                <div class="menu-item"><span class="menu-item-name">Grilled Fish Fillet</span><span class="menu-item-price">₦3,000</span></div>
+                <div class="menu-item"><span class="menu-item-name">Lean Beef Steak</span><span class="menu-item-price">₦3,500</span></div>
+                <div class="menu-item"><span class="menu-item-name">Egg & Veggie Scramble</span><span class="menu-item-price">₦1,500</span></div>
+            </div>
+            <div class="menu-category"><h3>🥬 Vegetables & Grains</h3>
+                <div class="menu-item"><span class="menu-item-name">Quinoa Salad Bowl</span><span class="menu-item-price">₦2,000</span></div>
+                <div class="menu-item"><span class="menu-item-name">Steamed Veggie Platter</span><span class="menu-item-price">₦1,800</span></div>
+                <div class="menu-item"><span class="menu-item-name">Brown Rice & Greens</span><span class="menu-item-price">₦1,500</span></div>
+                <div class="menu-item"><span class="menu-item-name">Sweet Potato Mash</span><span class="menu-item-price">₦1,200</span></div>
+            </div>
+            <div class="menu-category"><h3>🥤 Smoothies & Drinks</h3>
+                <div class="menu-item"><span class="menu-item-name">Green Detox Smoothie</span><span class="menu-item-price">₦1,500</span></div>
+                <div class="menu-item"><span class="menu-item-name">Protein Power Shake</span><span class="menu-item-price">₦1,800</span></div>
+                <div class="menu-item"><span class="menu-item-name">Tropical Fruit Blend</span><span class="menu-item-price">₦1,200</span></div>
+                <div class="menu-item"><span class="menu-item-name">Fresh Orange Juice</span><span class="menu-item-price">₦1,000</span></div>
+            </div>
+            <div class="menu-category"><h3>🥗 Meal Plans</h3>
+                <div class="menu-item"><span class="menu-item-name">Weekly Healthy Plan</span><span class="menu-item-price">From ₦20,000</span></div>
+                <div class="menu-item"><span class="menu-item-name">Monthly Wellness Plan</span><span class="menu-item-price">From ₦70,000</span></div>
+                <div class="menu-item"><span class="menu-item-name">Custom Diet Plan</span><span class="menu-item-price">Contact us</span></div>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:20px; font-size:0.8rem; color:var(--muted);">🥗 All meals prepared fresh daily. Custom orders welcome!</p>
+    </div>
+</section>
+
+<section id="why-healthy">
+    <div class="container">
+        <div class="section-title"><h2>Why Eat Healthy?</h2><p>Good nutrition changes everything</p></div>
+        <div class="benefits-grid">
+            <div class="benefit-card"><div class="icon">⚡</div><h4>More Energy</h4><p>Balanced meals fuel your day without the crash.</p></div>
+            <div class="benefit-card"><div class="icon">🧠</div><h4>Better Focus</h4><p>Nutrient-rich food supports brain function and concentration.</p></div>
+            <div class="benefit-card"><div class="icon">💪</div><h4>Stronger Body</h4><p>Protein and vegetables build and repair your muscles.</p></div>
+            <div class="benefit-card"><div class="icon">🛡️</div><h4>Improved Immunity</h4><p>Fresh ingredients boost your body's natural defences.</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <div class="section-title"><h2>Find Us</h2><p>Visit or order online</p></div>
+        <div class="contact-grid">
+            <div class="contact-card"><div class="icon">📍</div><h4>Address</h4><p>AJ 16 Yoruba Road, Lagos Street<br>Kaduna 800211, Nigeria</p></div>
+            <div class="contact-card"><div class="icon">📞</div><h4>Phone</h4><p><a href="tel:+2349060606174">0906 060 6174</a></p></div>
+            <div class="contact-card"><div class="icon">🕐</div><h4>Opening Hours</h4><p>Mon–Fri: 9am – 5pm<br>Saturday: 10am – 5pm<br>Sunday: 10am – 5pm</p></div>
+            <div class="contact-card"><div class="icon">📱</div><h4>Order via WhatsApp</h4><p><a href="https://wa.me/2349060606174?text=Hello%20Muhsnaf!%20I'd%20like%20to%20place%20an%20order." target="_blank">Click here to order →</a></p></div>
+        </div>
+    </div>
+</section>
+
+<footer><p>&copy; 2026 <span>Muhsnaf Healthy Food</span>. Nourishing Kaduna, one meal at a time.</p></footer>
+
+<script>
+    document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(l=>l.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}));
+</script>
+</body>
+</html>
